@@ -10,6 +10,27 @@ _Nothing yet._
 
 ---
 
+## 0.2.0 — 2026-11-29
+
+### Docker Compose
+
+- **`INFRA_PROJECT_NAME`** and **`INFRA_ENVIRONMENT`** (defaults `infra-lab`, `development`) derive the Compose project name via `scripts/lib/compose.sh`; removed hardcoded `name` from `compose.yaml`.
+- Validation for Docker Compose–compatible identifiers; operational scripts pass `-p <project>-<environment>`.
+
+### Scripts
+
+- **`scripts/lib/compose.sh`** loads env, resolves identity, validates names; **`backup.sh`** / **`restore.sh`** rely on a single env source.
+
+### CI
+
+- Workflow validates default and alternate (`ci-lab` / `test`) project identities through the shared Compose library.
+
+### Documentation
+
+- README env table and quick start; AGENTS, CONTRIBUTING, and PR template use the shared Compose library.
+
+---
+
 ## 0.1.0 — 2026-11-29
 
 Initial **infra-lab** release: a business-agnostic Compose template distilled from reusable infrastructure patterns (modular includes, networking, env management, operational scripts, backup/restore, CI validation). No bundled infrastructure plugins or cloud emulators.

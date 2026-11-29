@@ -27,6 +27,7 @@ infra-lab/
 - **Composable plugins** — `compose.yaml` uses Compose `include` for networks and per-plugin service files.
 - **`cloud` network** — bridge network for attaching multiple services consistently.
 - **Local `.env`** — copy `.env.example` to `infra/compose/.env`; presets in `environments/` are starting points.
+- **Project identity** — `INFRA_PROJECT_NAME` and `INFRA_ENVIRONMENT` (defaults `infra-lab`, `development`) form the Compose project name `<project>-<environment>`; containers, networks, and named volumes are namespaced automatically (no `container_name` in plugins).
 - **Operational scripts** — `./scripts/run <name>` wraps deploy, stop, backup, restore, and health checks.
 - **Execution lock** — backup and restore serialize via `infra/backups/.operation-lock`.
 - **Data safety** — backup tarballs `infra/data` with SHA-256 checksums; restore confirms, takes a pre-restore snapshot, and rolls back on failure.
@@ -39,7 +40,7 @@ Infrastructure hardening patterns (read-only root, capabilities, log rotation, C
 cp infra/compose/.env.example infra/compose/.env
 # optional: merge infra/compose/environments/ubuntu.env or macos.env
 
-docker compose -f infra/compose/compose.yaml --env-file infra/compose/.env config
+source scripts/lib/compose.sh && "${compose[@]}" config
 ./scripts/run deploy    # validate config and bring up defined resources
 ./scripts/run status
 ```
@@ -94,8 +95,12 @@ INFRA_ENV_FILE=infra/compose/.env ./scripts/run deploy
 
 | Variable | Default | Purpose |
 |----------|---------|---------|
+| `INFRA_PROJECT_NAME` | `infra-lab` | Project segment of the Compose project name (`-p`); lowercase letters, digits, `-`, `_`. |
+| `INFRA_ENVIRONMENT` | `development` | Environment segment; same naming rules. |
 | `INFRA_DATA_HOLD_SERVICES` | _(empty)_ | Comma-separated service names to stop before backup/restore; empty = offline backup only. |
-| `INFRA_ENV_FILE` | `infra/compose/.env` | Used by `scripts/lib/compose.sh` (shell export, not passed to Compose). |
+| `INFRA_ENV_FILE` | `infra/compose/.env` | Env file path for `scripts/lib/compose.sh` (shell only). |
+
+Resolved Compose project name: **`${INFRA_PROJECT_NAME}-${INFRA_ENVIRONMENT}`** (e.g. `infra-lab-development`). Scripts pass it with `docker compose -p`; do not set a top-level `name:` in `compose.yaml`.
 
 Plugin-specific variables live in your service manifests and `.env`; this repo does not define them.
 
@@ -108,7 +113,7 @@ Do not commit `infra/data/**` or backup trees; they stay gitignored.
 
 ## CI
 
-GitHub Actions workflow [`.github/workflows/compose.yml`](.github/workflows/compose.yml) runs `docker compose ... config` on push and pull requests to `main`.
+GitHub Actions workflow [`.github/workflows/compose.yml`](.github/workflows/compose.yml) runs `config` via `scripts/lib/compose.sh` for default and alternate project identities.
 
 ## Releases
 

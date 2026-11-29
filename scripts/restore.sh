@@ -14,11 +14,6 @@ source scripts/lib/backup.sh
 # shellcheck source=scripts/lib/data-hold.sh
 source scripts/lib/data-hold.sh
 
-set -a
-# shellcheck disable=SC1091
-source "${INFRA_ENV_FILE:-infra/compose/.env}"
-set +a
-
 backup="${1:?Provide a backup directory}"
 
 staging=""

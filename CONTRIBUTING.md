@@ -15,7 +15,7 @@ This repository is a **template**: shared Compose layout, scripts, and docs. Inf
 
 ```bash
 cp infra/compose/.env.example infra/compose/.env
-docker compose -f infra/compose/compose.yaml --env-file infra/compose/.env config
+source scripts/lib/compose.sh && "${compose[@]}" config
 ./scripts/run deploy
 ```
 

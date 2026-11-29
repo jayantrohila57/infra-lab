@@ -16,4 +16,20 @@ jobs:
         run: cp infra/compose/.env.example infra/compose/.env
 
       - name: Validate Compose configuration
-        run: docker compose -f infra/compose/compose.yaml --env-file infra/compose/.env config --quiet
+        run: |
+          set -euo pipefail
+          # shellcheck disable=SC1091
+          source scripts/lib/compose.sh
+          "${compose[@]}" config --quiet
+
+      - name: Validate alternate project identity
+        run: |
+          set -euo pipefail
+          cat >> infra/compose/.env <<'EOF'
+          INFRA_PROJECT_NAME=ci-lab
+          INFRA_ENVIRONMENT=test
+          EOF
+          # shellcheck disable=SC1091
+          source scripts/lib/compose.sh
+          "${compose[@]}" config --quiet
+          test "$INFRA_COMPOSE_PROJECT_NAME" = ci-lab-test

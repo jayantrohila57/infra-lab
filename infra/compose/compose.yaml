@@ -1,5 +1,3 @@
-name: infra-lab
-
 include:
   - networks/cloud.yaml
   # Infrastructure plugins: add service manifests under services/, then include them here, e.g.:

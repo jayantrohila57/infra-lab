@@ -169,7 +169,7 @@ SemVer: PATCH|MINOR|MAJOR because <one sentence tied to the diff>.
 
 ## Scripts and Compose conventions
 
-- Compose from repo root: `docker compose -f infra/compose/compose.yaml --env-file infra/compose/.env …`
+- Compose from repo root: `source scripts/lib/compose.sh && "${compose[@]}" …` (project name from `INFRA_PROJECT_NAME` + `INFRA_ENVIRONMENT`)
 - Helpers: `./scripts/run <name>` (see `scripts/*.sh`)
 - Env file override: `INFRA_ENV_FILE=…`
 - Prefer minimal diffs; match existing style in `compose.yaml` and shell scripts.
