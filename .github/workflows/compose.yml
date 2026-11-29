@@ -1,0 +1,19 @@
+name: Compose
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  config:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Prepare env file
+        run: cp infra/compose/.env.example infra/compose/.env
+
+      - name: Validate Compose configuration
+        run: docker compose -f infra/compose/compose.yaml --env-file infra/compose/.env config --quiet

@@ -1,0 +1,32 @@
+#!/usr/bin/env bash
+
+set -euo pipefail
+
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+
+usage() {
+  echo "Usage: $0 <script-name> [args...]" >&2
+  echo "Scripts:" >&2
+  for s in "$SCRIPT_DIR"/*.sh; do
+    [[ -f "$s" ]] || continue
+    echo "  $(basename "$s" .sh)" >&2
+  done
+}
+
+[[ $# -ge 1 ]] || { usage; exit 1; }
+
+name="${1%.sh}"
+shift
+target="$SCRIPT_DIR/$name.sh"
+
+[[ -f "$target" ]] || {
+  echo "No script: $name" >&2
+  usage
+  exit 1
+}
+
+if [[ -x "$target" ]]; then
+  exec "$target" "$@"
+fi
+
+exec bash "$target" "$@"

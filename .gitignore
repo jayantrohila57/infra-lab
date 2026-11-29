@@ -1,0 +1,23 @@
+# Environment configuration
+.env
+.env.*
+!.env.example
+
+# Persistent runtime state (keep .gitkeep)
+infra/data/*
+!infra/data/.gitkeep
+
+# Backups (keep .gitkeep)
+infra/backups/*
+!infra/backups/.gitkeep
+
+# Temporary restoration data
+infra/restore-staging*
+
+# OS / editors
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+*~

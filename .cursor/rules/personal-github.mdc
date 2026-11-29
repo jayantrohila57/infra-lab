@@ -1,0 +1,16 @@
+---
+description: GitHub identity and remotes for this personal repo
+alwaysApply: true
+---
+
+# Personal GitHub (this repo)
+
+- **Account:** `jayantrohila57` only for issues, PRs, `gh`, and `origin` URLs.
+- **Remote:** `https://github.com/jayantrohila57/infra-lab.git` (or other repos under `jayantrohila57/`).
+- Before `gh` or push: ensure the active GitHub CLI user is `jayantrohila57` (`gh auth status`).
+- Do not add other GitHub usernames, remotes, or accounts to files in this repository.
+
+## Releases (when user says commit)
+
+- Pick **PATCH / MINOR / MAJOR** from the actual diff per `AGENTS.md` semantic versioning section.
+- Release commit body: `SemVer: … because …` then bullet list; subject `Release vX.Y.Z`.
